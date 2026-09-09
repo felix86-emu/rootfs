@@ -7,7 +7,7 @@ build_and_export() {
     local out="${folder}.tar.gz"
     sudo docker build -t "$name" "./$folder"
     sudo docker create --name "$name" "$name"
-    sudo docker export "$name" | bsdtar -czf - \
+    sudo docker export "$name" | bsdtar -czf - --options xattrheader=SCHILY \
         --exclude=media --exclude=mnt --exclude=root --exclude=srv \
         --exclude=boot --exclude=home --exclude=run --exclude=proc \
         --exclude=sys --exclude=dev --exclude=tmp --exclude=.dockerenv \
